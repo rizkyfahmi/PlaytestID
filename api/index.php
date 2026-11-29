@@ -19,6 +19,10 @@ if (isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL']) || getenv('VERCEL')) {
             @mkdir($dir, 0755, true);
         }
     }
+
+    // Normalize SCRIPT_NAME and SCRIPT_FILENAME so Laravel routing matches / instead of /api
+    $_SERVER['SCRIPT_NAME'] = '/index.php';
+    $_SERVER['SCRIPT_FILENAME'] = __DIR__ . '/../public/index.php';
 }
 
 // Forward Vercel serverless requests to Laravel public entry point
